@@ -14,8 +14,6 @@ RUN pnpm --filter @memehub/web build \
     && cp -R apps/web/dist /out/dist
 
 FROM node:24-alpine
-
-RUN apk upgrade --no-cache
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=4321 \
