@@ -157,6 +157,15 @@ export function UploadMeme() {
         </p>
       )}
       <DialogPanel
+        onPaste={(event) => {
+          if (busy || contentType !== 'image' || event.defaultPrevented) return;
+          const images = Array.from(event.clipboardData.files).filter((file) =>
+            file.type.startsWith('image/'),
+          );
+          if (!images.length) return;
+          event.preventDefault();
+          addFiles(images);
+        }}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           trigger.current?.focus();
@@ -234,7 +243,7 @@ export function UploadMeme() {
                       <span className="block text-sm">
                         {contentType === 'audio'
                           ? 'Drop audio files or browse'
-                          : 'Drop images or browse'}
+                          : 'Drop, paste, or browse for images'}
                       </span>
                       <span className="block text-xs text-muted-foreground">
                         Up to 100 · 10 MB each
